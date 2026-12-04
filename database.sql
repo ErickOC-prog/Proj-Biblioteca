@@ -13,5 +13,5 @@ def conectar():
 
 def criar_table()
     CREATE TABLE livros(
-        id UUID 
+        id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     )
