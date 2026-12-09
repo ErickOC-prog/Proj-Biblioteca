@@ -1,4 +1,4 @@
-
+from livros import cadastro_livros
 
 while True:
     print("-----MENU-----")
@@ -11,4 +11,7 @@ while True:
             autor=input("Autor do livro:").title()
             ano=input(int("Ano do livro:"))
             genero=input("Gênero do livro:").title()
+            faixa_etaria=input(int("Idade:"))
+
+            cadastro_livros(nome, autor, ano, genero, faixa_etaria)
 
