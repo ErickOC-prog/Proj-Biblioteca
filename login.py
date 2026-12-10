@@ -1,5 +1,5 @@
-from database import conectar
-from menu_adm import menu_adm
+from Banco_De_Dados.database import conectar
+from ADM.menu_adm import menu_adm
 from main import menu_normal
 
 def login(login, senha):

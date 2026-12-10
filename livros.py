@@ -1,4 +1,4 @@
-from database import conectar
+from Banco_De_Dados.database import conectar
 import time
 
 

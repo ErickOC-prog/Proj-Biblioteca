@@ -1,4 +1,4 @@
-from database import conectar
+from Banco_De_Dados.database import conectar
 import time
 
 def verificar_adm(login, senha):
@@ -9,20 +9,27 @@ def verificar_adm(login, senha):
     conexao=conectar()
     cursor=conexao.cursor()
 
-    cursor.execute("""SELECT login, senha FROM adms""")
+    cursor.execute("""SELECT login, senha, tipo FROM contas""")
 
     dados=cursor.fetchall
 
     for dados in dados:
-        if dados["login"]==login or "pessoa" and dados["senha"]==senha or 0000:
-            print("----Verificado com sucesso----")
-            time.sleep(1)
-            print("Seja bem-vindo")
+        if dados[2]=="adm":
+            if dados[0]==login or "pessoa" and dados[1]==senha or 0000:
+                print("----Verificado com sucesso----")
+                time.sleep(1)
+                print("Seja bem-vindo")
 
-            return True
+                return True
 
+            else:
+                print("Informações incorretas!!")
+            
+                return False
+            
         else:
-            print("Informações incorretas!!")
+
+            print("Essa conta não é adm")
 
             return False
 
@@ -34,6 +41,7 @@ def criar_adm():
     email=input("email:")
     idade=int(input("idade:"))
     funcao=input("Setor/funçao:")
+    tipo="adm"
 
     senha=input("Senha:")
     confirmacao_senha=input("Confirme a senha:")
@@ -45,8 +53,8 @@ def criar_adm():
     cursor=conexao.cursor()
 
     cursor.execute("""
-    INSERT INTO adms (nome, user, email, idade, funcao)
-    VALUES (%s, %s, %s, %s, %s)""",(nome, nome_user, email, idade, funcao))
+    INSERT INTO adms (nome, user, email, idade, funcao, tipo)
+    VALUES (%s, %s, %s, %s, %s, %s)""",(nome, nome_user, email, idade, funcao, tipo))
 
     conexao.commit()
     cursor.close()
