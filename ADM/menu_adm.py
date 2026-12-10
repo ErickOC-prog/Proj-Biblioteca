@@ -11,3 +11,5 @@ def menu_adm():
     while True:
 
         print("----Menu-ADM----")
+
+        print("")

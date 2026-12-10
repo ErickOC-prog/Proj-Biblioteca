@@ -10,7 +10,7 @@ def login(login, senha):
 
     cursor.execute("""SELECT username, senha, tipo FROM contas""")
 
-    dados=cursor.fetchall
+    dados=cursor.fetchall()
 
     for dados in dados:
 

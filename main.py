@@ -1,15 +1,15 @@
-from livros import cadastro_livros, listar_livros, pesquisa
+from livros import cadastro_livro, listar_livros, pesquisa
 from menu_adm import menu_adm
+from login import login
+
+user=input("Login:").lower
+senha=input("Senha:")
+
+login( user, senha)
+
 
 def menu_normal():
-    print("----Menu de login----")
-
-    login=input("Login:").lower
-    senha=input("Senha:")
-
-    if login=="adm":
-        menu_adm()
-  
+ 
     while True:
         print("-----MENU-----")
         resposta=input("Escolha uma opção:\nLivros\nUsuarios\nEncerrar\nEscolha:").lower()
@@ -27,7 +27,7 @@ def menu_normal():
                 genero=input("Gênero do livro:").title()
                 faixa_etaria=input(int("Idade:"))
 
-                cadastro_livros(nome, autor, ano, genero, faixa_etaria)
+                cadastro_livro(nome, autor, ano, genero, faixa_etaria)
 
             if resposta_menu_livro=="listar":
                 listar_livros()
