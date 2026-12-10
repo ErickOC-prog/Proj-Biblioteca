@@ -32,19 +32,20 @@ def criar_table(conexao):
         )""")
     
     cursor.execute("""
-    CREATE TABLE IF NOT EXISTS usuarios(
+    CREATE TABLE IF NOT EXISTS contas(
         id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
         nome VARCHAR(100) NOT NULL,
         username VARCHAR(100) NOT NULL UNIQUE,
         email VARCHAR(100) NOT NULL UNIQUE,
         dt_nascimento DATE NOT NULL,
         senha TEXT NOT NULL
+        tipo VARCHAR(10) NOT NULL
         )""")
     
     cursor.execute("""
     CREATE TABLE IF NOT EXISTS emprestimos(
         id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-        usuario_id UUID REFERENCES usuarios(id),
+        conta_id UUID REFERENCES contas(id),
         unidade_id UUID REFERENCES unidades(id),
         data_emprestimo DATE NOT NULL,
         data_devolucao DATE
